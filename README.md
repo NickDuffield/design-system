@@ -1,11 +1,11 @@
 # Design system
 
-A small test design system built with React and Storybook. It has one component: a button.
+A small test design system built with React and Storybook. It has two components: a button and a text input.
 
 ## Where things are
 
 - `src/tokens.css`: shared colours, font and corner radius
-- `src/components/Button`: the button, its styles and its Storybook examples
+- `src/components`: a folder for each component, with its styles and Storybook examples
 - `.storybook`: Storybook settings
 - `.github/workflows/deploy-storybook.yml`: publishes the site when the `main` branch changes
 

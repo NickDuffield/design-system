@@ -1,10 +1,16 @@
 /* Shared design values. Change one here and every component that uses it updates. */
 :root {
-  --color-action: #1f5f4a;
-  --color-action-hover: #174838;
+  --color-action: #0f766e;
+  --color-action-hover: #115e59;
   --color-on-action: #ffffff;
-  --color-action-subtle: #e6f0ec;
+  --color-action-subtle: #e6f4f2;
   --color-focus: #1a1a1a;
+
+  --color-text: #1a1a1a;
+  --color-text-muted: #595959;
+  --color-border: #767676;
+  --color-surface: #ffffff;
+  --color-error: #b42318;
 
   --font-family-base: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius-control: 8px;
