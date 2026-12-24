@@ -13,5 +13,5 @@
   --color-error: #b42318;
 
   --font-family-base: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --radius-control: 0;
+  --radius-control: 3px;
 }
