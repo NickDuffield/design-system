@@ -1,0 +1,37 @@
+.ds-button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--color-action);
+  border-radius: var(--radius-control);
+  font: 600 16px/1.25 var(--font-family-base);
+  cursor: pointer;
+}
+
+.ds-button--primary {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.ds-button--primary:hover:not(:disabled) {
+  background: var(--color-action-hover);
+  border-color: var(--color-action-hover);
+}
+
+.ds-button--secondary {
+  background: transparent;
+  color: var(--color-action);
+}
+
+.ds-button--secondary:hover:not(:disabled) {
+  background: var(--color-action-subtle);
+}
+
+.ds-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.ds-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
