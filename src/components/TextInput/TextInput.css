@@ -8,7 +8,7 @@
 }
 
 .ds-text-input__label {
-  font-weight: 600;
+  font-weight: var(--font-weight-strong);
 }
 
 .ds-text-input__hint,
@@ -23,7 +23,7 @@
 
 .ds-text-input__error {
   color: var(--color-error);
-  font-weight: 600;
+  font-weight: var(--font-weight-strong);
 }
 
 .ds-text-input__field {

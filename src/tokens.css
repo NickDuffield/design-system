@@ -13,5 +13,6 @@
   --color-error: #b42318;
 
   --font-family-base: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --radius-control: 3px;
+  --font-weight-strong: 500; /* The heaviest text weight allowed. */
+  --radius-control: 6px;
 }
