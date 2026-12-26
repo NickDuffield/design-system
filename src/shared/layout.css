@@ -1,0 +1,8 @@
+/* What Stack, Row and Grid share. */
+.ds-layout {
+  box-sizing: border-box;
+  gap: var(--ds-layout-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

@@ -2,6 +2,7 @@
 
 A small test design system built with React and Storybook. It has these components:
 
+- **Layout:** Stack, Row, Grid
 - **Text:** Heading, Link
 - **Actions:** Button, Icon button
 - **Forms:** Text input, Textarea, Select, Checkbox, Radio, Switch, and a Field wrapper for custom controls
@@ -26,6 +27,16 @@ Components use tokens instead of raw values, such as `padding: 0 var(--space-12)
 Plain text gets the body style from `src/base.css`, so write it in a `p` or `span`. For headings and links, use the `Heading` and `Link` components. For any other text, use a whole text style. Some do one job, such as `font: var(--text-label)` for field labels and `font: var(--text-hint)` for help. The Typography page in Storybook lists them all. The base size is 16px.
 
 The light theme is the default. Add `data-theme="dark"` to the `html` element for the dark one.
+
+## Laying things out
+
+Use the layout components for the space between things, so that components need no margins of their own.
+
+- `Stack` puts things in a column, such as the fields in a form.
+- `Row` puts things side by side, such as a group of buttons, and wraps them when they run out of room.
+- `Grid` puts things in equal columns, such as a set of cards, and shows fewer columns on narrow screens.
+
+Each one takes a `gap`, which is the number of a spacing token. For example, `<Stack gap={24}>` uses `--space-24`.
 
 ## Run it on your computer
 
