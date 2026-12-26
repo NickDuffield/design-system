@@ -1,18 +1,141 @@
-/* Shared design values. Change one here and every component that uses it updates. */
+/*
+ * Shared design values. Change one here and every component that uses it updates.
+ *
+ * Palette:   raw colours. Components never use these directly.
+ * Roles:     what a colour is for. Components use these, and themes change them.
+ * The rest:  spacing, type, shape, shadow, motion and layers.
+ *
+ * Tokens named with a number, such as --space-12, are that many pixels.
+ */
+
 :root {
-  --color-action: #0f766e;
-  --color-action-hover: #115e59;
-  --color-on-action: #ffffff;
-  --color-action-subtle: #e6f4f2;
-  --color-focus: #1a1a1a;
+  /* Palette */
+  --palette-white: #ffffff;
 
-  --color-text: #1a1a1a;
-  --color-text-muted: #595959;
-  --color-border: #767676;
-  --color-surface: #ffffff;
-  --color-error: #b42318;
+  --palette-grey-50: #f7f7f7;
+  --palette-grey-100: #ededed;
+  --palette-grey-200: #dbdbdb;
+  --palette-grey-300: #c2c2c2;
+  --palette-grey-400: #9e9e9e;
+  --palette-grey-500: #767676;
+  --palette-grey-600: #595959;
+  --palette-grey-700: #404040;
+  --palette-grey-800: #2b2b2b;
+  --palette-grey-900: #1a1a1a;
+  --palette-grey-950: #111111;
 
+  --palette-teal-50: #e6f4f2;
+  --palette-teal-100: #c7e9e4;
+  --palette-teal-200: #9ad8d0;
+  --palette-teal-300: #63c2b8;
+  --palette-teal-400: #35a89e;
+  --palette-teal-500: #1a8f85;
+  --palette-teal-600: #14827a;
+  --palette-teal-700: #0f766e;
+  --palette-teal-800: #115e59;
+  --palette-teal-900: #12403d;
+
+  --palette-red-50: #fdecea;
+  --palette-red-100: #fad3cf;
+  --palette-red-200: #f5aca5;
+  --palette-red-300: #ee8279;
+  --palette-red-400: #e5574b;
+  --palette-red-500: #d63a2c;
+  --palette-red-600: #c52d20;
+  --palette-red-700: #b42318;
+  --palette-red-800: #8f1c13;
+  --palette-red-900: #6b160f;
+
+  /* Spacing */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* Type */
   --font-family-base: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-weight-regular: 400;
   --font-weight-strong: 500; /* The heaviest text weight allowed. */
+  --line-height-tight: 1.25;
+  --line-height-base: 1.4;
+
+  /* Shape and size */
   --radius-control: 6px;
+  --border-width-control: 2px;
+  --size-control: 44px; /* Minimum height, so controls are easy to tap. */
+  --size-field: 320px;
+
+  /* States */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --opacity-disabled: 0.5;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layers */
+  --layer-dropdown: 100;
+  --layer-modal: 200;
+  --layer-toast: 300;
+  --layer-tooltip: 400;
+}
+
+/* Light theme: the default. */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-background: var(--palette-white);
+  --color-surface: var(--palette-white);
+  --color-text: var(--palette-grey-900);
+  --color-text-muted: var(--palette-grey-600);
+  --color-border: var(--palette-grey-500);
+
+  --color-action: var(--palette-teal-700);
+  --color-action-hover: var(--palette-teal-800);
+  --color-on-action: var(--palette-white);
+  --color-action-subtle: var(--palette-teal-50);
+
+  --color-focus: var(--palette-grey-900);
+  --color-error: var(--palette-red-700);
+
+  --shadow-low: 0 1px 3px rgb(0 0 0 / 0.16);
+  --shadow-medium: 0 4px 12px rgb(0 0 0 / 0.16);
+  --shadow-high: 0 12px 32px rgb(0 0 0 / 0.2);
+}
+
+/* Dark theme: add data-theme="dark" to the html element, or to any part of a page. */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-background: var(--palette-grey-950);
+  --color-surface: var(--palette-grey-900);
+  --color-text: var(--palette-grey-50);
+  --color-text-muted: var(--palette-grey-300);
+  --color-border: var(--palette-grey-400);
+
+  --color-action: var(--palette-teal-300);
+  --color-action-hover: var(--palette-teal-200);
+  --color-on-action: var(--palette-grey-950);
+  --color-action-subtle: var(--palette-teal-900);
+
+  --color-focus: var(--palette-white);
+  --color-error: var(--palette-red-300);
+
+  --shadow-low: 0 1px 3px rgb(0 0 0 / 0.5);
+  --shadow-medium: 0 4px 12px rgb(0 0 0 / 0.55);
+  --shadow-high: 0 12px 32px rgb(0 0 0 / 0.6);
 }

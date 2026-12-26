@@ -1,9 +1,10 @@
 .ds-button {
-  min-height: 44px;
-  padding: 0 20px;
-  border: 2px solid var(--color-action);
+  min-height: var(--size-control);
+  padding: 0 var(--space-20);
+  border: var(--border-width-control) solid var(--color-action);
   border-radius: var(--radius-control);
-  font: var(--font-weight-strong) 16px/1.25 var(--font-family-base);
+  font: var(--font-weight-strong) var(--font-size-16) / var(--line-height-tight)
+    var(--font-family-base);
   cursor: pointer;
 }
 
@@ -27,11 +28,11 @@
 }
 
 .ds-button:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .ds-button:disabled {
-  opacity: 0.5;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
