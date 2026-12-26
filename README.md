@@ -2,6 +2,7 @@
 
 A small test design system built with React and Storybook. It has these components:
 
+- **Layout:** Stack, Row, Grid
 - **Text:** Heading, Link
 - **Actions:** Button, Icon button
 - **Forms:** Text input, Textarea, Select, Checkbox, Radio, Switch, and a Field wrapper for custom controls
@@ -32,6 +33,16 @@ The light theme is the default. Add `data-theme="dark"` to the `html` element fo
 The icons come from [Lucide](https://lucide.dev/icons). Import them from `src/shared/icons`, such as `<SearchIcon />`. The Icons page in Storybook shows them all.
 
 To add one, import it from `lucide-react` in `src/shared/icons.tsx`, name it after the job it does, and add it to the list in `src/foundations/Icons.stories.tsx`.
+
+## Laying things out
+
+Use the layout components for the space between things, so that components need no margins of their own.
+
+- `Stack` puts things in a column, such as the fields in a form.
+- `Row` puts things side by side, such as a group of buttons, and wraps them when they run out of room.
+- `Grid` puts things in equal columns, such as a set of cards, and shows fewer columns on narrow screens.
+
+Each one takes a `gap`, which is the number of a spacing token. For example, `<Stack gap={24}>` uses `--space-24`.
 
 ## Run it on your computer
 
