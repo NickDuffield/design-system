@@ -6,6 +6,8 @@
  * The rest:  spacing, type, shape, shadow, motion and layers.
  *
  * Tokens named with a number, such as --space-12, are that many pixels.
+ * Font sizes are the same, but written in rem so that text grows when someone
+ * sets a larger text size in their browser. 1rem is 16px, the base size.
  */
 
 :root {
@@ -62,12 +64,28 @@
 
   /* Type */
   --font-family-base: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-size-14: 14px;
-  --font-size-16: 16px;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-24: 1.5rem;
+  --font-size-32: 2rem;
+  --font-size-40: 2.5rem;
   --font-weight-regular: 400;
   --font-weight-strong: 500; /* The heaviest text weight allowed. */
   --line-height-tight: 1.25;
-  --line-height-base: 1.4;
+  --line-height-base: 1.5;
+
+  /* Text styles: weight, size, line height and family together. Use as font: var(--text-body). */
+  --text-heading-xlarge: var(--font-weight-strong) var(--font-size-40) / var(--line-height-tight) var(--font-family-base);
+  --text-heading-large: var(--font-weight-strong) var(--font-size-32) / var(--line-height-tight) var(--font-family-base);
+  --text-heading-medium: var(--font-weight-strong) var(--font-size-24) / var(--line-height-tight) var(--font-family-base);
+  --text-heading-small: var(--font-weight-strong) var(--font-size-20) / var(--line-height-tight) var(--font-family-base);
+  --text-heading-xsmall: var(--font-weight-strong) var(--font-size-16) / var(--line-height-tight) var(--font-family-base);
+  --text-body-large: var(--font-weight-regular) var(--font-size-18) / var(--line-height-base) var(--font-family-base);
+  --text-body: var(--font-weight-regular) var(--font-size-16) / var(--line-height-base) var(--font-family-base);
+  --text-body-small: var(--font-weight-regular) var(--font-size-14) / var(--line-height-base) var(--font-family-base);
+  --text-label: var(--font-weight-strong) var(--font-size-16) / var(--line-height-tight) var(--font-family-base);
 
   /* Shape and size */
   --radius-control: 6px;

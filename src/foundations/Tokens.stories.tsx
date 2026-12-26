@@ -73,7 +73,7 @@ const swatch = (token: Token) => (
 
 const sample = (style: CSSProperties) => (
   <span className="tokens__sample" style={style}>
-    Save changes
+    Ag
   </span>
 );
 
@@ -99,7 +99,7 @@ export const Spacing: Story = {
   ),
 };
 
-/** The type values the current components use. The full type scale comes with the typography stage. */
+/** The parts that text styles are made from. Components use the finished styles in Foundations > Typography. */
 export const Type: Story = {
   render: () => (
     <TokenList

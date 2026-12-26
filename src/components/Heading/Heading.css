@@ -1,0 +1,25 @@
+.ds-heading {
+  margin: 0;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.ds-heading--xlarge {
+  font: var(--text-heading-xlarge);
+}
+
+.ds-heading--large {
+  font: var(--text-heading-large);
+}
+
+.ds-heading--medium {
+  font: var(--text-heading-medium);
+}
+
+.ds-heading--small {
+  font: var(--text-heading-small);
+}
+
+.ds-heading--xsmall {
+  font: var(--text-heading-xsmall);
+}

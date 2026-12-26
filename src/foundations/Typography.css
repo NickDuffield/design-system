@@ -1,0 +1,26 @@
+/* Styles for the typography page only. */
+.typography {
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text);
+}
+
+.typography__row {
+  padding: var(--space-16) 0;
+}
+
+.typography__sample {
+  margin: 0 0 var(--space-8);
+}
+
+.typography__article {
+  display: grid;
+  gap: var(--space-16);
+  max-width: 600px;
+}
+
+.typography__article h2 {
+  margin-top: var(--space-16);
+}

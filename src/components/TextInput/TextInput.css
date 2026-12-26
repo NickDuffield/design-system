@@ -4,18 +4,17 @@
   width: var(--size-field);
   max-width: 100%;
   color: var(--color-text);
-  font: var(--font-weight-regular) var(--font-size-16) / var(--line-height-base)
-    var(--font-family-base);
+  font: var(--text-body);
 }
 
 .ds-text-input__label {
-  font-weight: var(--font-weight-strong);
+  font: var(--text-label);
 }
 
 .ds-text-input__hint,
 .ds-text-input__error {
   margin: 0;
-  font-size: var(--font-size-14);
+  font: var(--text-body-small);
 }
 
 .ds-text-input__hint {
