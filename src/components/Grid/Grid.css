@@ -1,0 +1,22 @@
+/*
+ * Fits as many equal columns as there is room for, so it needs no breakpoints.
+ * Columns never get wider than the grid, even on a narrow phone.
+ */
+.ds-grid {
+  --ds-grid-narrowest: min(100%, var(--ds-grid-min-column));
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--ds-grid-narrowest), 1fr));
+  width: 100%;
+}
+
+/* Raising the narrowest width to an even share of the row stops any more columns fitting. */
+.ds-grid--limited {
+  --ds-grid-gaps: calc((var(--ds-grid-columns) - 1) * var(--ds-layout-gap));
+  --ds-grid-share: calc((100% - var(--ds-grid-gaps)) / var(--ds-grid-columns));
+
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(var(--ds-grid-narrowest), var(--ds-grid-share)), 1fr)
+  );
+}
