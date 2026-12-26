@@ -8,6 +8,8 @@ const preview: Preview = {
   parameters: {
     layout: 'centered',
     backgrounds: { disable: true },
+    // An accessibility problem in any story fails `npm test`.
+    a11y: { test: 'error' },
   },
   globalTypes: {
     theme: {

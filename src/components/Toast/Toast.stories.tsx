@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, screen } from 'storybook/test';
 import { Button } from '../Button/Button';
 import { Toast, ToastProvider, useToast } from './Toast';
 
@@ -65,4 +66,16 @@ export const Live: Story = {
       <Triggers />
     </ToastProvider>
   ),
+};
+
+export const LiveShowing: Story = {
+  ...Live,
+  // Left out of the sidebar and docs, because it only checks accessibility while open.
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Save address' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Fail to save' }));
+    await expect(await screen.findByText('Address saved')).toBeVisible();
+    await expect(await screen.findByText('We couldn’t save your address')).toBeVisible();
+  },
 };
