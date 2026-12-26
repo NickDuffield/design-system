@@ -1,0 +1,14 @@
+/* Storybook paints its own white background, so use the theme's instead. */
+body.sb-show-main,
+.docs-story {
+  background: var(--color-background) !important;
+}
+
+/* Keep Storybook's own docs controls light, because its docs page stays white. */
+[data-theme='dark'] .sbdocs {
+  color-scheme: light;
+}
+
+[data-theme='dark'] .docs-story {
+  color-scheme: dark;
+}

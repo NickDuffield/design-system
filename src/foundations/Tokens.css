@@ -1,0 +1,64 @@
+/* Styles for the token pages only. */
+.tokens {
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text);
+  font: var(--font-weight-regular) var(--font-size-16) / var(--line-height-base)
+    var(--font-family-base);
+}
+
+.tokens__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  align-items: center;
+  padding: var(--space-12) 0;
+}
+
+.tokens__preview {
+  display: flex;
+  flex: 0 0 112px;
+}
+
+.tokens__name {
+  font-size: var(--font-size-14);
+}
+
+.tokens__use {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-14);
+}
+
+.tokens__value {
+  margin-inline-start: auto;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-14);
+}
+
+.tokens__swatch {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--space-40);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.tokens__bar {
+  height: var(--space-16);
+  background: var(--color-action);
+}
+
+.tokens__card {
+  width: 88px;
+  height: var(--space-48);
+  margin: var(--space-8);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.tokens__sample {
+  white-space: nowrap;
+}

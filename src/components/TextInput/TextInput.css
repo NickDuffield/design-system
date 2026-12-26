@@ -1,10 +1,11 @@
 .ds-text-input {
   display: grid;
-  gap: 6px;
-  width: 320px;
+  gap: var(--space-6);
+  width: var(--size-field);
   max-width: 100%;
   color: var(--color-text);
-  font: 400 16px/1.4 var(--font-family-base);
+  font: var(--font-weight-regular) var(--font-size-16) / var(--line-height-base)
+    var(--font-family-base);
 }
 
 .ds-text-input__label {
@@ -14,7 +15,7 @@
 .ds-text-input__hint,
 .ds-text-input__error {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--font-size-14);
 }
 
 .ds-text-input__hint {
@@ -29,9 +30,9 @@
 .ds-text-input__field {
   box-sizing: border-box;
   width: 100%;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 2px solid var(--color-border);
+  min-height: var(--size-control);
+  padding: 0 var(--space-12);
+  border: var(--border-width-control) solid var(--color-border);
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: inherit;
@@ -43,11 +44,11 @@
 }
 
 .ds-text-input__field:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .ds-text-input__field:disabled {
-  opacity: 0.5;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
