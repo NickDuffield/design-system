@@ -1,9 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Link } from './Link';
 
 const meta = {
   title: 'Components/Link',
   component: Link,
+  parameters: {
+    usage: {
+      do: [
+        'Write link text that makes sense by itself, such as “Track your order”.',
+        'Tell people in the text if it opens a new tab or downloads a file.',
+      ],
+      dont: [
+        'Don’t write “click here” or “read more”, because they don’t say where the link goes.',
+        'Don’t link a whole paragraph. Link the few words that matter.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     children: 'Track your order',
     href: '#',

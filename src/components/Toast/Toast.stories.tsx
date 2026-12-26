@@ -1,11 +1,25 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen } from 'storybook/test';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Button } from '../Button/Button';
 import { Toast, ToastProvider, useToast } from './Toast';
 
 const meta = {
   title: 'Components/Toast',
   component: Toast,
+  parameters: {
+    usage: {
+      do: [
+        'Say what happened in a few words, such as “Address saved”.',
+        'Use it for things people can safely miss.',
+      ],
+      dont: [
+        'Don’t use it for a mistake in a form. Show the error on the field.',
+        'Don’t show several for one action.',
+        'Don’t use it when the result is already clear on the page.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     tone: 'success',
     children: 'Address saved',

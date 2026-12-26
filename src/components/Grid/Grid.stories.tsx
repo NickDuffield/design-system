@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { spaces } from '../../shared/layout';
 import { Card } from '../Card/Card';
 import { Heading } from '../Heading/Heading';
@@ -17,7 +18,19 @@ const products = [
 const meta = {
   title: 'Components/Grid',
   component: Grid,
-  parameters: { layout: 'padded' },
+  parameters: {
+    layout: 'padded',
+    usage: {
+      do: [
+        'Use it for things of equal importance, such as products.',
+        'Set the narrowest width that the content still looks right at, and let the columns adjust.',
+      ],
+      dont: [
+        'Don’t use it for data that people compare across rows. Use a Table.',
+        'Don’t use it for a few buttons or badges. Use a Row, which keeps them at their own width.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     gap: 16,
     minColumnWidth: 240,

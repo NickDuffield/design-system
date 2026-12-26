@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Avatar } from './Avatar';
 
 /** A drawing that stands in for a photo, so that the example needs no download. */
@@ -9,6 +10,17 @@ const picture = `data:image/svg+xml,${encodeURIComponent(
 const meta = {
   title: 'Components/Avatar',
   component: Avatar,
+  parameters: {
+    usage: {
+      do: [
+        'Make it decorative when the person’s name is written beside it, so that screen readers don’t say the name twice.',
+        'Use one size throughout a list.',
+      ],
+      dont: [
+        'Don’t rely on initials alone to tell people apart, because two people can share them.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     name: 'Amara Osei',
     size: 'medium',

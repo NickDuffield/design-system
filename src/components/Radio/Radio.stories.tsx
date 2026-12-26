@@ -1,10 +1,23 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Radio, RadioGroup } from './Radio';
 
 const meta = {
   title: 'Components/Radio',
   component: RadioGroup,
   subcomponents: { Radio },
+  parameters: {
+    usage: {
+      do: [
+        'Put the options in an order people expect, such as cheapest first.',
+        'Choose an option in advance only when it’s safe and right for most people.',
+      ],
+      dont: [
+        'Don’t use it for a single yes or no setting. Use a Checkbox or Switch.',
+        'Don’t use it when people can choose more than one. Use Checkboxes.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     label: 'Delivery speed',
     defaultValue: 'standard',

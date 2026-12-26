@@ -1,9 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Heading } from './Heading';
 
 const meta = {
   title: 'Components/Heading',
   component: Heading,
+  parameters: {
+    usage: {
+      do: [
+        'Choose the level from the page outline, then change the size if it looks wrong.',
+        'Keep it short, and say what the section is about.',
+      ],
+      dont: [
+        'Don’t skip a level, such as going from 2 to 4. Many people using screen readers move around by headings.',
+        'Don’t use it only to make text bigger. Use a text style.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     children: 'Delivery details',
     level: 2,

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { spaces } from '../../shared/layout';
 import { Badge } from '../Badge/Badge';
 import { Button } from '../Button/Button';
@@ -8,7 +9,19 @@ import { Row } from './Row';
 const meta = {
   title: 'Components/Row',
   component: Row,
-  parameters: { layout: 'padded' },
+  parameters: {
+    layout: 'padded',
+    usage: {
+      do: [
+        'Use it for a few related things, such as buttons or badges.',
+        'Check how it looks on a phone, where items move onto new lines.',
+      ],
+      dont: [
+        'Don’t use it for page columns that must line up. Use a Grid.',
+        'Don’t add margins to the things inside. Change the gap instead.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     gap: 12,
     align: 'center',

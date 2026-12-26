@@ -1,9 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Badge } from './Badge';
 
 const meta = {
   title: 'Components/Badge',
   component: Badge,
+  parameters: {
+    usage: {
+      do: [
+        'Keep it to one or two words, such as “Delivered”.',
+        'Use the same colour for the same status everywhere.',
+      ],
+      dont: [
+        'Don’t use it for something people can press. Use a Button or Link.',
+        'Don’t put one on everything, because then none of them stand out.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     children: 'Draft',
     tone: 'neutral',

@@ -1,10 +1,24 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Tabs } from './Tabs';
 
 const meta = {
   title: 'Components/Tabs',
   component: Tabs,
-  parameters: { layout: 'padded' },
+  parameters: {
+    layout: 'padded',
+    usage: {
+      do: [
+        'Keep labels to one or two words.',
+        'Put the part that most people need first.',
+      ],
+      dont: [
+        'Don’t hide something in a tab that everyone must read.',
+        'Don’t use it for steps that people do in order.',
+        'Don’t use so many that they don’t fit on one line.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     label: 'Product information',
     items: [
