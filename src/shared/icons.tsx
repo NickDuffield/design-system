@@ -1,82 +1,174 @@
-import type { ReactNode } from 'react';
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpDown,
+  Bell,
+  Bookmark,
+  Calendar,
+  Camera,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  CircleCheck,
+  CircleQuestionMark,
+  Clock,
+  Copy,
+  CreditCard,
+  Download,
+  Ellipsis,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  File,
+  FileText,
+  Folder,
+  Gift,
+  Heart,
+  House,
+  Image,
+  Info,
+  Link,
+  Lock,
+  LockOpen,
+  LogIn,
+  LogOut,
+  Mail,
+  MapPin,
+  Menu,
+  MessageSquare,
+  Minus,
+  OctagonAlert,
+  Package,
+  Paperclip,
+  Pencil,
+  Phone,
+  Plus,
+  Printer,
+  ReceiptText,
+  RefreshCw,
+  Save,
+  Search,
+  Settings,
+  Share2,
+  ShoppingCart,
+  SlidersHorizontal,
+  Star,
+  Tag,
+  Trash2,
+  TriangleAlert,
+  Truck,
+  Undo2,
+  Upload,
+  User,
+  Users,
+  X,
+  type LucideIcon,
+} from 'lucide-react';
+import './shared.css';
 
-/** The few icons the components need. They take their colour from the text around them. */
-function Icon({ children }: { children: ReactNode }) {
-  return (
-    <svg
-      className="ds-icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {children}
-    </svg>
-  );
+export interface IconProps {
+  /** Medium suits most places. Use small beside small text, and large where the icon stands alone. */
+  size?: 'small' | 'medium' | 'large';
+  /** Says what the icon means, for screen readers. Leave it out when text nearby already says it. */
+  label?: string;
 }
 
-export const CloseIcon = () => (
-  <Icon>
-    <path d="M6 6l12 12M18 6L6 18" />
-  </Icon>
-);
+/**
+ * Wraps a Lucide icon so that it uses our sizes. Icons take their colour from the text around them.
+ * To add one, find it at https://lucide.dev/icons and give it a name that says what it is for.
+ */
+function createIcon(Drawing: LucideIcon) {
+  return function Icon({ size = 'medium', label }: IconProps) {
+    return (
+      <Drawing
+        className={size === 'medium' ? 'ds-icon' : `ds-icon ds-icon--${size}`}
+        role={label ? 'img' : undefined}
+        aria-label={label}
+        aria-hidden={label ? undefined : true}
+      />
+    );
+  };
+}
 
-export const ChevronDownIcon = () => (
-  <Icon>
-    <path d="M6 9l6 6 6-6" />
-  </Icon>
-);
+/* Navigation */
+export const CloseIcon = createIcon(X);
+export const ChevronUpIcon = createIcon(ChevronUp);
+export const ChevronDownIcon = createIcon(ChevronDown);
+export const ChevronLeftIcon = createIcon(ChevronLeft);
+export const ChevronRightIcon = createIcon(ChevronRight);
+export const ArrowUpIcon = createIcon(ArrowUp);
+export const ArrowDownIcon = createIcon(ArrowDown);
+export const ArrowLeftIcon = createIcon(ArrowLeft);
+export const ArrowRightIcon = createIcon(ArrowRight);
+export const SortIcon = createIcon(ArrowUpDown);
+export const MoreIcon = createIcon(Ellipsis);
+export const MenuIcon = createIcon(Menu);
+export const HomeIcon = createIcon(House);
+export const ExternalLinkIcon = createIcon(ExternalLink);
 
-export const ChevronLeftIcon = () => (
-  <Icon>
-    <path d="M15 6l-6 6 6 6" />
-  </Icon>
-);
+/* Actions */
+export const SearchIcon = createIcon(Search);
+export const AddIcon = createIcon(Plus);
+export const RemoveIcon = createIcon(Minus);
+export const CheckIcon = createIcon(Check);
+export const EditIcon = createIcon(Pencil);
+export const DeleteIcon = createIcon(Trash2);
+export const CopyIcon = createIcon(Copy);
+export const SaveIcon = createIcon(Save);
+export const UndoIcon = createIcon(Undo2);
+export const RefreshIcon = createIcon(RefreshCw);
+export const DownloadIcon = createIcon(Download);
+export const UploadIcon = createIcon(Upload);
+export const ShareIcon = createIcon(Share2);
+export const PrintIcon = createIcon(Printer);
+export const FilterIcon = createIcon(SlidersHorizontal);
+export const SettingsIcon = createIcon(Settings);
+export const ShowIcon = createIcon(Eye);
+export const HideIcon = createIcon(EyeOff);
+export const LogInIcon = createIcon(LogIn);
+export const LogOutIcon = createIcon(LogOut);
 
-export const ChevronRightIcon = () => (
-  <Icon>
-    <path d="M9 6l6 6-6 6" />
-  </Icon>
-);
+/* Status */
+export const InfoIcon = createIcon(Info);
+export const SuccessIcon = createIcon(CircleCheck);
+export const WarningIcon = createIcon(TriangleAlert);
+export const ErrorIcon = createIcon(OctagonAlert);
+export const HelpIcon = createIcon(CircleQuestionMark);
+export const NotificationIcon = createIcon(Bell);
+export const LockIcon = createIcon(Lock);
+export const UnlockIcon = createIcon(LockOpen);
+export const ClockIcon = createIcon(Clock);
 
-export const MoreIcon = () => (
-  <Icon>
-    <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="4" />
-  </Icon>
-);
+/* People and contact */
+export const UserIcon = createIcon(User);
+export const UsersIcon = createIcon(Users);
+export const MailIcon = createIcon(Mail);
+export const PhoneIcon = createIcon(Phone);
+export const MessageIcon = createIcon(MessageSquare);
+export const CalendarIcon = createIcon(Calendar);
+export const LocationIcon = createIcon(MapPin);
 
-export const SearchIcon = () => (
-  <Icon>
-    <circle cx="11" cy="11" r="7" />
-    <path d="M16 16l5 5" />
-  </Icon>
-);
+/* Files and media */
+export const FileIcon = createIcon(File);
+export const DocumentIcon = createIcon(FileText);
+export const FolderIcon = createIcon(Folder);
+export const ImageIcon = createIcon(Image);
+export const AttachmentIcon = createIcon(Paperclip);
+export const LinkIcon = createIcon(Link);
+export const CameraIcon = createIcon(Camera);
 
-export const InfoIcon = () => (
-  <Icon>
-    <circle cx="12" cy="12" r="9" />
-    <path d="M12 11v5M12 8h.01" />
-  </Icon>
-);
-
-export const SuccessIcon = () => (
-  <Icon>
-    <circle cx="12" cy="12" r="9" />
-    <path d="M8 12.5l2.5 2.5L16 9.5" />
-  </Icon>
-);
-
-export const WarningIcon = () => (
-  <Icon>
-    <path d="M12 4L2.5 20h19L12 4zM12 10v4M12 17h.01" />
-  </Icon>
-);
-
-export const ErrorIcon = () => (
-  <Icon>
-    <path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3L8.3 3zM12 8v4M12 16h.01" />
-  </Icon>
-);
+/* Shopping */
+export const CartIcon = createIcon(ShoppingCart);
+export const PackageIcon = createIcon(Package);
+export const DeliveryIcon = createIcon(Truck);
+export const CardIcon = createIcon(CreditCard);
+export const TagIcon = createIcon(Tag);
+export const GiftIcon = createIcon(Gift);
+export const ReceiptIcon = createIcon(ReceiptText);
+export const HeartIcon = createIcon(Heart);
+export const StarIcon = createIcon(Star);
+export const BookmarkIcon = createIcon(Bookmark);
