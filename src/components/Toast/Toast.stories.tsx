@@ -1,0 +1,68 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button } from '../Button/Button';
+import { Toast, ToastProvider, useToast } from './Toast';
+
+const meta = {
+  title: 'Components/Toast',
+  component: Toast,
+  args: {
+    tone: 'success',
+    children: 'Address saved',
+    onDismiss: () => {},
+  },
+  argTypes: {
+    tone: { control: 'inline-radio', options: ['info', 'success', 'warning', 'error'] },
+    children: { control: 'text' },
+    onDismiss: { control: false },
+  },
+} satisfies Meta<typeof Toast>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const Tones: Story = {
+  parameters: { controls: { disable: true } },
+  render: ({ onDismiss }) => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, auto)', gap: 'var(--space-8)' }}>
+      <Toast tone="info" onDismiss={onDismiss}>
+        A new version is available
+      </Toast>
+      <Toast tone="success" onDismiss={onDismiss}>
+        Address saved
+      </Toast>
+      <Toast tone="warning" onDismiss={onDismiss}>
+        You’re offline, so changes will save later
+      </Toast>
+      <Toast tone="error" onDismiss={onDismiss}>
+        We couldn’t save your address
+      </Toast>
+    </div>
+  ),
+};
+
+function Triggers() {
+  const showToast = useToast();
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-8)' }}>
+      <Button onClick={() => showToast('Address saved')}>Save address</Button>
+      <Button
+        variant="secondary"
+        onClick={() => showToast('We couldn’t save your address', { tone: 'error' })}
+      >
+        Fail to save
+      </Button>
+    </div>
+  );
+}
+
+/** Press a button to show a toast in the corner. The error one stays until you close it. */
+export const Live: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <ToastProvider>
+      <Triggers />
+    </ToastProvider>
+  ),
+};

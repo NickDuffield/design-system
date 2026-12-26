@@ -1,4 +1,4 @@
-.ds-text-input {
+.ds-field {
   display: grid;
   gap: var(--space-6);
   width: var(--size-field);
@@ -7,26 +7,26 @@
   font: var(--text-body);
 }
 
-.ds-text-input__label {
+.ds-field__label {
   font: var(--text-label);
 }
 
-.ds-text-input__hint,
-.ds-text-input__error {
+.ds-field__hint,
+.ds-field__error {
   margin: 0;
   font: var(--text-body-small);
 }
 
-.ds-text-input__hint {
+.ds-field__hint {
   color: var(--color-text-muted);
 }
 
-.ds-text-input__error {
+.ds-field__error {
   color: var(--color-error);
   font-weight: var(--font-weight-strong);
 }
 
-.ds-text-input__field {
+.ds-field__control {
   box-sizing: border-box;
   width: 100%;
   min-height: var(--size-control);
@@ -38,16 +38,16 @@
   font: inherit;
 }
 
-.ds-text-input__field[aria-invalid='true'] {
+.ds-field__control[aria-invalid='true'] {
   border-color: var(--color-error);
 }
 
-.ds-text-input__field:focus-visible {
+.ds-field__control:focus-visible {
   outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
 }
 
-.ds-text-input__field:disabled {
+.ds-field__control:disabled {
   opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }

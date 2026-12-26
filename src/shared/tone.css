@@ -1,0 +1,20 @@
+/* Sets the colours for a message, so that Alert, Badge and Toast always match. */
+.ds-tone--info {
+  --tone-color: var(--color-info);
+  --tone-fill: var(--color-info-subtle);
+}
+
+.ds-tone--success {
+  --tone-color: var(--color-success);
+  --tone-fill: var(--color-success-subtle);
+}
+
+.ds-tone--warning {
+  --tone-color: var(--color-warning);
+  --tone-fill: var(--color-warning-subtle);
+}
+
+.ds-tone--error {
+  --tone-color: var(--color-error);
+  --tone-fill: var(--color-error-subtle);
+}

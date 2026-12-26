@@ -1,0 +1,48 @@
+.ds-spinner {
+  position: relative;
+  display: inline-block;
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  color: var(--color-action);
+}
+
+.ds-spinner--small {
+  --spinner-size: var(--space-20);
+}
+
+.ds-spinner--medium {
+  --spinner-size: var(--space-32);
+}
+
+.ds-spinner--large {
+  --spinner-size: var(--space-48);
+}
+
+.ds-spinner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: calc(var(--spinner-size) / 10) solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  border-radius: var(--radius-round);
+  animation: ds-spin 800ms linear infinite;
+}
+
+@keyframes ds-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* Fades instead of turning for people who find movement uncomfortable. */
+@media (prefers-reduced-motion: reduce) {
+  .ds-spinner::before {
+    animation: ds-spinner-fade 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ds-spinner-fade {
+  to {
+    opacity: 0.4;
+  }
+}

@@ -1,0 +1,60 @@
+.ds-icon-button {
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  box-sizing: border-box;
+  width: var(--size-control);
+  height: var(--size-control);
+  padding: 0;
+  border: var(--border-width-control) solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.ds-icon-button--small {
+  width: var(--size-control-small);
+  height: var(--size-control-small);
+}
+
+.ds-icon-button svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+
+/* A tint of the icon’s own colour, so it shows on any background. */
+.ds-icon-button--plain:hover:not(:disabled, [aria-disabled='true']) {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.ds-icon-button--primary {
+  border-color: var(--color-action);
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.ds-icon-button--primary:hover:not(:disabled, [aria-disabled='true']) {
+  border-color: var(--color-action-hover);
+  background: var(--color-action-hover);
+}
+
+.ds-icon-button--secondary {
+  border-color: var(--color-action);
+  color: var(--color-action);
+}
+
+.ds-icon-button--secondary:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--color-action-subtle);
+}
+
+.ds-icon-button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.ds-icon-button:disabled,
+.ds-icon-button[aria-disabled='true'] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}

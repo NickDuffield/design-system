@@ -1,0 +1,21 @@
+.ds-tooltip-anchor {
+  display: inline-flex;
+}
+
+/* Hidden until usePopoverPosition has put it in place. */
+.ds-tooltip {
+  position: fixed;
+  inset: auto;
+  visibility: hidden;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(280px, calc(100vw - var(--space-16)));
+  margin: 0;
+  padding: var(--space-6) var(--space-12);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-text);
+  color: var(--color-background);
+  font: var(--text-body-small);
+  text-align: start;
+}

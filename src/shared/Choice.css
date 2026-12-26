@@ -1,0 +1,76 @@
+.ds-choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  color: var(--color-text);
+  font: var(--text-body);
+}
+
+/* Drawn here instead of by the browser, so that it follows the theme. */
+.ds-choice__input {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  box-sizing: border-box;
+  width: var(--space-24);
+  height: var(--space-24);
+  margin: calc((var(--size-control) - var(--space-24)) / 2) 0;
+  border: var(--border-width-control) solid var(--color-border);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.ds-choice__input:checked,
+.ds-choice__input:indeterminate {
+  border-color: var(--color-action);
+}
+
+.ds-choice__input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.ds-choice__input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* The padding makes the whole row easy to tap. */
+.ds-choice__label {
+  padding: calc((var(--size-control) - 1lh) / 2) 0;
+  padding-inline-start: var(--space-12);
+  cursor: pointer;
+}
+
+.ds-choice__hint,
+.ds-choice__error {
+  grid-column: 2;
+  margin: calc(var(--space-8) * -1) 0 var(--space-8);
+  padding-inline-start: var(--space-12);
+  font: var(--text-body-small);
+}
+
+.ds-choice__hint {
+  color: var(--color-text-muted);
+}
+
+.ds-choice__error {
+  color: var(--color-error);
+  font-weight: var(--font-weight-strong);
+}
+
+.ds-choice__hint + .ds-choice__error {
+  margin-top: 0;
+}
+
+/* The hint stays readable, because it may say why the choice isn’t available. */
+.ds-choice__input:disabled,
+.ds-choice__input:disabled + .ds-choice__label {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+/* High contrast mode removes our colours, so hand the control back to the browser. */
+@media (forced-colors: active) {
+  .ds-choice__input {
+    appearance: auto;
+  }
+}

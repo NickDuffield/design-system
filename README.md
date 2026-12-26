@@ -1,12 +1,20 @@
 # Design system
 
-A small test design system built with React and Storybook. It has a button, a text input, and heading, text and link components.
+A small test design system built with React and Storybook. It has these components:
+
+- **Text:** Heading, Text, Link
+- **Actions:** Button, Icon button
+- **Forms:** Text input, Textarea, Select, Checkbox, Radio, Switch, and a Field wrapper for custom controls
+- **Feedback:** Alert, Toast, Badge, Spinner, Skeleton
+- **Overlays:** Modal, Tooltip, Menu
+- **Navigation and content:** Tabs, Breadcrumb, Pagination, Card, Avatar, Table
 
 ## Where things are
 
 - `src/tokens.css`: the design tokens, which are the shared colours, spacing, type, shape, shadow, motion and layers
 - `src/foundations`: the Storybook pages that show the tokens and text styles
 - `src/components`: a folder for each component, with its styles and Storybook examples
+- `src/shared`: pieces that several components use, such as icons
 - `.storybook`: Storybook settings
 - `.github/workflows/deploy-storybook.yml`: publishes the site when the `main` branch changes
 

@@ -1,0 +1,28 @@
+.ds-breadcrumb {
+  color: var(--color-text-muted);
+  font: var(--text-body-small);
+}
+
+.ds-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-breadcrumb__item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.ds-breadcrumb .ds-icon {
+  width: var(--space-16);
+  height: var(--space-16);
+}
+
+.ds-breadcrumb .ds-icon:dir(rtl) {
+  scale: -1 1;
+}
