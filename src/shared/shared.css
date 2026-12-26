@@ -6,6 +6,16 @@
   height: var(--size-icon);
 }
 
+.ds-icon--small {
+  width: var(--size-icon-small);
+  height: var(--size-icon-small);
+}
+
+.ds-icon--large {
+  width: var(--size-icon-large);
+  height: var(--size-icon-large);
+}
+
 /* Read out by screen readers, but not shown. */
 .ds-visually-hidden {
   position: absolute;
