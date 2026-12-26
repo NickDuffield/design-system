@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../components/Button/Button';
 import { IconButton } from '../components/IconButton/IconButton';
+import { Row } from '../components/Row/Row';
+import { Stack } from '../components/Stack/Stack';
 import * as icons from '../shared/icons';
 import './Icons.css';
 
@@ -184,8 +186,19 @@ export const InButtons: Story = {
   ),
 };
 
-/** Screen readers skip icons. When an icon is the only thing that says something, give it a `label`. */
+/**
+ * A label changes nothing on screen. It is for people using a screen reader, which skips icons
+ * without one. Add it only when the icon says something that the text beside it doesn’t.
+ */
 export const WithLabel: Story = {
   name: 'With a label',
-  render: () => <icons.LockIcon label="Private" />,
+  render: () => (
+    <Stack gap={8}>
+      <Row gap={8}>
+        <span>Salaries.pdf</span>
+        <icons.LockIcon size="small" label="Private" />
+      </Row>
+      <p className="icons__note">A screen reader says “Salaries.pdf, Private”.</p>
+    </Stack>
+  ),
 };
