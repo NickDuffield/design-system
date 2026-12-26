@@ -1,0 +1,19 @@
+/* The font comes from the text around the link, so it matches wherever it sits. */
+.ds-link {
+  border-radius: var(--space-2);
+  color: var(--color-action);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.ds-link:hover {
+  color: var(--color-action-hover);
+  text-decoration-thickness: 2px;
+}
+
+.ds-link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
