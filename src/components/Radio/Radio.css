@@ -14,16 +14,16 @@
 .ds-radio-group__hint,
 .ds-radio-group__error {
   margin: var(--space-6) 0 0;
-  font: var(--text-body-small);
 }
 
 .ds-radio-group__hint {
   color: var(--color-text-muted);
+  font: var(--text-hint);
 }
 
 .ds-radio-group__error {
   color: var(--color-error);
-  font-weight: var(--font-weight-strong);
+  font: var(--text-error);
 }
 
 .ds-radio-group[aria-invalid='true'] .ds-choice__input {

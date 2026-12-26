@@ -4,7 +4,6 @@
   border-radius: var(--radius-round);
   background: var(--tone-fill, var(--color-surface-subtle));
   color: var(--tone-color, var(--color-text));
-  font: var(--text-body-small);
-  font-weight: var(--font-weight-strong);
+  font: var(--text-label-small);
   white-space: nowrap;
 }

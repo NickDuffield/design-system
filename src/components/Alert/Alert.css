@@ -23,7 +23,7 @@
 
 .ds-alert__title {
   margin: 0;
-  font-weight: var(--font-weight-strong);
+  font: var(--text-message-title);
 }
 
 .ds-alert__close {

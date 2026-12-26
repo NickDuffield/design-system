@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '../Badge/Badge';
 import { Button } from '../Button/Button';
 import { Heading } from '../Heading/Heading';
-import { Text } from '../Text/Text';
 import { Card } from './Card';
 
 const meta = {
@@ -19,7 +18,7 @@ const meta = {
         <Heading level={3} size="small">
           Wool blanket
         </Heading>
-        <Text tone="muted">Arriving on Tuesday between 9am and 1pm.</Text>
+        <p style={{ color: 'var(--color-text-muted)' }}>Arriving on Tuesday between 9am and 1pm.</p>
         <Button variant="secondary">Track parcel</Button>
       </>
     ),

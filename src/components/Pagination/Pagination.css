@@ -23,7 +23,7 @@
   box-sizing: border-box;
   min-width: var(--size-control);
   height: var(--size-control);
-  font: var(--text-label);
+  font: var(--text-button);
   font-variant-numeric: tabular-nums;
 }
 

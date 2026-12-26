@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ReactNode } from 'react';
 import { Button } from '../Button/Button';
-import { Text } from '../Text/Text';
 import { TextInput } from '../TextInput/TextInput';
 import { Modal, type ModalProps } from './Modal';
 
@@ -59,7 +58,7 @@ export const Confirmation: Story = {
         </>
       )}
     >
-      <Text>We’ll refund your card within 5 days. You can’t undo this.</Text>
+      <p>We’ll refund your card within 5 days. You can’t undo this.</p>
     </Example>
   ),
 };

@@ -14,16 +14,16 @@
 .ds-field__hint,
 .ds-field__error {
   margin: 0;
-  font: var(--text-body-small);
 }
 
 .ds-field__hint {
   color: var(--color-text-muted);
+  font: var(--text-hint);
 }
 
 .ds-field__error {
   color: var(--color-error);
-  font-weight: var(--font-weight-strong);
+  font: var(--text-error);
 }
 
 .ds-field__control {

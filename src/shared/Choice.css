@@ -45,16 +45,16 @@
   grid-column: 2;
   margin: calc(var(--space-8) * -1) 0 var(--space-8);
   padding-inline-start: var(--space-12);
-  font: var(--text-body-small);
 }
 
 .ds-choice__hint {
   color: var(--color-text-muted);
+  font: var(--text-hint);
 }
 
 .ds-choice__error {
   color: var(--color-error);
-  font-weight: var(--font-weight-strong);
+  font: var(--text-error);
 }
 
 .ds-choice__hint + .ds-choice__error {
