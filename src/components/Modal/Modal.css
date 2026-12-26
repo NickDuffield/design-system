@@ -1,0 +1,74 @@
+.ds-modal {
+  width: 480px;
+  max-width: calc(100% - var(--space-32));
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-high);
+  color: var(--color-text);
+  font: var(--text-body);
+}
+
+.ds-modal::backdrop {
+  background: var(--color-overlay);
+}
+
+.ds-modal__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  box-sizing: border-box;
+  max-height: calc(100dvh - var(--space-32));
+  padding: var(--space-24);
+  overflow-y: auto;
+}
+
+.ds-modal__header {
+  display: flex;
+  gap: var(--space-16);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.ds-modal__header .ds-heading {
+  padding-block: calc((var(--size-control-small) - 1lh) / 2);
+}
+
+.ds-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  justify-content: flex-end;
+  margin-top: var(--space-8);
+}
+
+/* Stops the page behind from scrolling. */
+html:has(.ds-modal[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-modal[open] {
+    animation: ds-modal-in var(--duration-base) var(--easing-standard);
+  }
+
+  .ds-modal[open]::backdrop {
+    animation: ds-modal-backdrop-in var(--duration-base) var(--easing-standard);
+  }
+}
+
+@keyframes ds-modal-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-16);
+  }
+}
+
+@keyframes ds-modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}

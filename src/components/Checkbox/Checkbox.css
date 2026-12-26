@@ -1,0 +1,24 @@
+.ds-checkbox .ds-choice__input {
+  border-radius: var(--space-4);
+}
+
+.ds-checkbox .ds-choice__input:checked,
+.ds-checkbox .ds-choice__input:indeterminate {
+  background: var(--color-action);
+}
+
+.ds-checkbox .ds-choice__input::before {
+  width: 14px;
+  height: 14px;
+  background: var(--color-on-action);
+}
+
+.ds-checkbox .ds-choice__input:checked::before {
+  content: '';
+  clip-path: polygon(14% 44%, 0 59%, 39% 95%, 100% 21%, 85% 8%, 38% 66%);
+}
+
+.ds-checkbox .ds-choice__input:indeterminate::before {
+  content: '';
+  clip-path: inset(6px 1px);
+}

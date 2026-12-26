@@ -1,5 +1,5 @@
-import { useId, type InputHTMLAttributes } from 'react';
-import './TextInput.css';
+import type { InputHTMLAttributes } from 'react';
+import { Field } from '../Field/Field';
 
 export interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
   /** Tells people what to enter. Always visible above the field. */
@@ -19,39 +19,21 @@ export function TextInput({
   type = 'text',
   className,
   'aria-describedby': describedBy,
+  'aria-invalid': invalid,
   ...props
 }: TextInputProps) {
-  const generatedId = useId();
-  const inputId = id ?? generatedId;
-  const hintId = `${inputId}-hint`;
-  const errorId = `${inputId}-error`;
-  const descriptions = [describedBy, hint && hintId, error && errorId]
-    .filter(Boolean)
-    .join(' ');
-
   return (
-    <div className={['ds-text-input', className].filter(Boolean).join(' ')}>
-      <label className="ds-text-input__label" htmlFor={inputId}>
-        {label}
-      </label>
-      {hint && (
-        <p className="ds-text-input__hint" id={hintId}>
-          {hint}
-        </p>
+    <Field
+      label={label}
+      hint={hint}
+      error={error}
+      id={id}
+      className={className}
+      aria-describedby={describedBy}
+    >
+      {(control) => (
+        <input {...props} {...control} type={type} aria-invalid={control['aria-invalid'] ?? invalid} />
       )}
-      <input
-        {...props}
-        id={inputId}
-        type={type}
-        className="ds-text-input__field"
-        aria-describedby={descriptions || undefined}
-        aria-invalid={error ? true : props['aria-invalid']}
-      />
-      {error && (
-        <p className="ds-text-input__error" id={errorId}>
-          {error}
-        </p>
-      )}
-    </div>
+    </Field>
   );
 }

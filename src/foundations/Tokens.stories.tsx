@@ -23,15 +23,25 @@ type Story = StoryObj<typeof meta>;
 const colourUses: Record<string, string> = {
   '--color-background': 'The page itself.',
   '--color-surface': 'Things that sit on the page, such as fields.',
+  '--color-surface-subtle': 'A light fill, such as a loading placeholder or a row under the pointer.',
   '--color-text': 'Main text.',
   '--color-text-muted': 'Supporting text, such as hints.',
   '--color-border': 'Edges of fields and other controls.',
+  '--color-border-subtle': 'Dividers and the edges of cards. Too faint for controls.',
   '--color-action': 'Buttons and anything people can act on.',
   '--color-action-hover': 'The action colour under a pointer.',
   '--color-on-action': 'Text on top of the action colour.',
   '--color-action-subtle': 'A light fill behind secondary actions.',
   '--color-focus': 'The outline around the focused control.',
   '--color-error': 'Error messages and invalid fields.',
+  '--color-error-subtle': 'The fill behind an error.',
+  '--color-success': 'Something worked.',
+  '--color-success-subtle': 'The fill behind a success message.',
+  '--color-warning': 'Something needs care.',
+  '--color-warning-subtle': 'The fill behind a warning.',
+  '--color-info': 'Neutral news.',
+  '--color-info-subtle': 'The fill behind neutral news.',
+  '--color-overlay': 'Dims the page behind a modal.',
 };
 
 const layerUses: Record<string, string> = {
@@ -122,7 +132,7 @@ export const ShapeAndState: Story = {
   ),
 };
 
-/** How far something sits above the page. No component uses these yet. */
+/** How far something sits above the page. Raised cards use low, menus and toasts use medium, and modals use high. */
 export const Shadow: Story = {
   render: () => (
     <TokenList
@@ -134,12 +144,12 @@ export const Shadow: Story = {
   ),
 };
 
-/** How long changes take and how they ease. No component uses these yet. */
+/** How long changes take and how they ease. */
 export const Motion: Story = {
   render: () => <TokenList prefixes={['--duration-', '--easing-']} />,
 };
 
-/** What sits on top when things overlap. Higher numbers win. No component uses these yet. */
+/** What sits on top when things overlap. Higher numbers win. Menu, Modal and Tooltip don’t need these, because the browser puts them above the page itself. */
 export const Layers: Story = {
   render: () => <TokenList prefixes={['--layer-']} uses={layerUses} />,
 };

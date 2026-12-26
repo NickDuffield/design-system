@@ -1,0 +1,36 @@
+.ds-switch .ds-choice__input {
+  justify-content: start;
+  width: var(--space-40);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-round);
+  transition: background var(--duration-fast) var(--easing-standard);
+}
+
+.ds-switch .ds-choice__input::before {
+  content: '';
+  width: var(--space-16);
+  height: var(--space-16);
+  border-radius: var(--radius-round);
+  background: var(--color-border);
+  transition: translate var(--duration-fast) var(--easing-standard);
+}
+
+.ds-switch .ds-choice__input:checked {
+  background: var(--color-action);
+}
+
+.ds-switch .ds-choice__input:checked::before {
+  background: var(--color-on-action);
+  translate: var(--space-16);
+}
+
+.ds-switch .ds-choice__input:checked:dir(rtl)::before {
+  translate: calc(var(--space-16) * -1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-switch .ds-choice__input,
+  .ds-switch .ds-choice__input::before {
+    transition: none;
+  }
+}

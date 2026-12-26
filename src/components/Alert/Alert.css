@@ -1,0 +1,31 @@
+.ds-alert {
+  position: relative;
+  display: flex;
+  gap: var(--space-12);
+  align-items: flex-start;
+  padding: var(--space-16);
+  border-radius: var(--radius-control);
+  background: var(--tone-fill);
+  color: var(--color-text);
+  font: var(--text-body);
+}
+
+/* Lines the icon up with the middle of the first line of text. */
+.ds-alert > .ds-icon {
+  margin-top: calc((1lh - var(--size-icon)) / 2);
+  color: var(--tone-color);
+}
+
+.ds-alert__message {
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-alert__title {
+  margin: 0;
+  font-weight: var(--font-weight-strong);
+}
+
+.ds-alert__close {
+  margin: calc((1lh - var(--size-control-small)) / 2) calc(var(--space-6) * -1) 0 0;
+}

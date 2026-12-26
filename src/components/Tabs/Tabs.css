@@ -1,0 +1,50 @@
+.ds-tabs {
+  color: var(--color-text);
+  font: var(--text-body);
+}
+
+/* Scrolls sideways when the tabs don’t fit. */
+.ds-tabs__list {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  box-shadow: inset 0 calc(var(--border-width-divider) * -1) var(--color-border-subtle);
+}
+
+.ds-tabs__tab {
+  flex: none;
+  min-height: var(--size-control);
+  padding: 0 var(--space-12);
+  border: solid transparent;
+  border-width: var(--border-width-control) 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: var(--text-label);
+  cursor: pointer;
+}
+
+.ds-tabs__tab:hover {
+  color: var(--color-text);
+}
+
+.ds-tabs__tab[aria-selected='true'] {
+  border-bottom-color: var(--color-action);
+  color: var(--color-action);
+}
+
+/* Drawn inside the tab, because the list’s edge would cut it off. */
+.ds-tabs__tab:focus-visible {
+  border-radius: var(--radius-control);
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+.ds-tabs__panel {
+  padding-top: var(--space-16);
+}
+
+.ds-tabs__panel:focus-visible {
+  border-radius: var(--radius-control);
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}

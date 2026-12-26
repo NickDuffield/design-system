@@ -1,0 +1,23 @@
+.ds-select {
+  position: relative;
+}
+
+.ds-select__control {
+  appearance: none;
+  padding-inline-end: var(--space-40);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/* Clicks pass through the arrow to the field below it. */
+.ds-select .ds-icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--space-12);
+  margin-block: auto;
+  pointer-events: none;
+}
+
+.ds-select__control:disabled + .ds-icon {
+  opacity: var(--opacity-disabled);
+}

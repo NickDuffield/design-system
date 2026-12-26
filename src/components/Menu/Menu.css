@@ -1,0 +1,56 @@
+.ds-menu-anchor {
+  display: inline-flex;
+}
+
+/* Hidden until usePopoverPosition has put it in place. */
+.ds-menu {
+  position: fixed;
+  inset: auto;
+  visibility: hidden;
+  box-sizing: border-box;
+  min-width: 180px;
+  max-width: min(var(--size-field), calc(100vw - var(--space-16)));
+  max-height: calc(100dvh - var(--space-16));
+  margin: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+  border: var(--border-width-divider) solid var(--color-border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-medium);
+  color: var(--color-text);
+}
+
+.ds-menu__item {
+  display: block;
+  width: 100%;
+  min-height: var(--size-control);
+  padding: var(--space-8) var(--space-12);
+  border: 0;
+  border-radius: var(--space-4);
+  background: transparent;
+  color: inherit;
+  font: var(--text-body);
+  text-align: start;
+  cursor: pointer;
+}
+
+.ds-menu__item--destructive {
+  color: var(--color-error);
+}
+
+.ds-menu__item:hover:not([aria-disabled]),
+.ds-menu__item:focus-visible {
+  background: var(--color-surface-subtle);
+}
+
+/* Drawn inside the item, because the menu’s edge would cut it off. */
+.ds-menu__item:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: calc(var(--focus-ring-width) * -1);
+}
+
+.ds-menu__item[aria-disabled] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
