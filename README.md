@@ -17,6 +17,8 @@ A small test design system built with React and Storybook. It has these componen
 - `src/components`: a folder for each component, with its styles and Storybook examples
 - `src/shared`: pieces that several components use, such as icons
 - `.storybook`: Storybook settings
+- `vitest.config.ts`: settings for the accessibility checks
+- `.github/workflows/checks.yml`: runs the checks on every pull request and on `main`
 - `.github/workflows/deploy-storybook.yml`: publishes the site when the `main` branch changes
 
 ## Using tokens
@@ -37,3 +39,16 @@ npm run storybook
 ```
 
 Then open http://localhost:6006.
+
+## Check accessibility
+
+```
+npx playwright install chromium
+npm test
+```
+
+You only need the first line once. It downloads the browser that the checks use.
+
+`npm test` opens every story in the light and dark themes and fails if it finds an accessibility problem, such as low contrast or a missing label. New stories are included automatically. The same checks run on every pull request.
+
+The checks only see what a story shows. If a component opens something, such as a menu, add a story that opens it in a `play` function, like `DefaultOpen` in `Menu.stories.tsx`. Automatic checks can't find every problem, so also try new components with a keyboard and a screen reader.

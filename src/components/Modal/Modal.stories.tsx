@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ReactNode } from 'react';
+import { expect, screen } from 'storybook/test';
 import { Button } from '../Button/Button';
 import { TextInput } from '../TextInput/TextInput';
 import { Modal, type ModalProps } from './Modal';
@@ -75,4 +76,24 @@ export const WithForm: Story = {
       <TextInput label="Postcode" autoComplete="postal-code" />
     </Example>
   ),
+};
+
+export const ConfirmationOpen: Story = {
+  ...Confirmation,
+  // Left out of the sidebar and docs, because it only checks accessibility while open.
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Cancel order' }));
+    await expect(await screen.findByRole('dialog')).toBeVisible();
+  },
+};
+
+export const WithFormOpen: Story = {
+  ...WithForm,
+  // Left out of the sidebar and docs, because it only checks accessibility while open.
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Change address' }));
+    await expect(await screen.findByRole('dialog')).toBeVisible();
+  },
 };

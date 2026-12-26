@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, screen } from 'storybook/test';
 import { SearchIcon } from '../../shared/icons';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
@@ -33,5 +34,15 @@ export const OnIconButton: Story = {
   args: {
     text: 'Search by name or order number',
     children: <IconButton label="Search" icon={<SearchIcon />} variant="secondary" />,
+  },
+};
+
+export const DefaultOpen: Story = {
+  ...Default,
+  // Left out of the sidebar and docs, because it only checks accessibility while open.
+  tags: ['!dev', '!autodocs'],
+  play: async ({ userEvent }) => {
+    await userEvent.tab();
+    await expect(await screen.findByRole('tooltip')).toBeVisible();
   },
 };

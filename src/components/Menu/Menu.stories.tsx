@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, screen } from 'storybook/test';
 import { MoreIcon } from '../../shared/icons';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
@@ -32,4 +33,24 @@ export const Default: Story = {};
 
 export const FromIconButton: Story = {
   args: { trigger: <IconButton label="Order actions" icon={<MoreIcon />} />, align: 'end' },
+};
+
+export const DefaultOpen: Story = {
+  ...Default,
+  // Left out of the sidebar and docs, because it only checks accessibility while open.
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Order actions' }));
+    await expect(await screen.findByRole('menu')).toBeVisible();
+  },
+};
+
+export const FromIconButtonOpen: Story = {
+  ...FromIconButton,
+  // Left out of the sidebar and docs, because it only checks accessibility while open.
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Order actions' }));
+    await expect(await screen.findByRole('menu')).toBeVisible();
+  },
 };
