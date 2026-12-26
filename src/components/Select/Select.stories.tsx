@@ -1,9 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Select } from './Select';
 
 const meta = {
   title: 'Components/Select',
   component: Select,
+  parameters: {
+    usage: {
+      do: [
+        'Start with a prompt, such as “Choose a country”, unless one option is right for most people.',
+        'Put the options in an order people expect, such as A to Z.',
+      ],
+      dont: [
+        'Don’t use it to run an action or open a page. Use a Menu or Links.',
+        'Don’t use it when typing is quicker, such as for a year of birth. Use a Text input.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     label: 'Country',
     disabled: false,

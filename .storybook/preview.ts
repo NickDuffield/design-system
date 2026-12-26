@@ -1,4 +1,5 @@
 import type { Preview } from '@storybook/react-vite';
+import { DocsPage } from './DocsPage';
 import '../src/tokens.css';
 import '../src/base.css';
 import './preview.css';
@@ -8,6 +9,7 @@ const preview: Preview = {
   parameters: {
     layout: 'centered',
     backgrounds: { disable: true },
+    docs: { page: DocsPage },
     // An accessibility problem in any story fails `npm test`.
     a11y: { test: 'error' },
   },

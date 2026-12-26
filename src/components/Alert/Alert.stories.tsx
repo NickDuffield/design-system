@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Button } from '../Button/Button';
 import { Link } from '../Link/Link';
 import { Alert, type AlertProps } from './Alert';
@@ -7,7 +8,19 @@ import { Alert, type AlertProps } from './Alert';
 const meta = {
   title: 'Components/Alert',
   component: Alert,
-  parameters: { layout: 'padded' },
+  parameters: {
+    layout: 'padded',
+    usage: {
+      do: [
+        'Place it next to what it’s about, or at the top of the page if it affects everything.',
+        'Say what happened, then what to do next.',
+      ],
+      dont: [
+        'Don’t stack several together. Combine them, or show only the most important.',
+        'Don’t use it for a mistake in one field. Show the error on the field itself.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     tone: 'info',
     title: 'Deliveries are slower this week',

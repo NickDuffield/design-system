@@ -1,9 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Textarea } from './Textarea';
 
 const meta = {
   title: 'Components/Textarea',
   component: Textarea,
+  parameters: {
+    usage: {
+      do: [
+        'Match its height to the length of answer you expect.',
+        'Use the hint to say what to include, and any limit on length.',
+      ],
+      dont: [
+        'Don’t put instructions in placeholder text, because it disappears when people type. Use the hint.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     label: 'Delivery instructions',
     rows: 4,

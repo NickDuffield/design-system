@@ -1,9 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { TextInput } from './TextInput';
 
 const meta = {
   title: 'Components/Text input',
   component: TextInput,
+  parameters: {
+    usage: {
+      do: [
+        'Say how to fix the problem in the error, such as “Enter an email address that includes an @ sign”.',
+        'Set the right type, such as email, so that phones show the right keyboard.',
+      ],
+      dont: [
+        'Don’t put instructions in placeholder text, because it disappears when people type. Use the hint.',
+        'Don’t use it for long answers. Use a Textarea.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     label: 'Full name',
     disabled: false,

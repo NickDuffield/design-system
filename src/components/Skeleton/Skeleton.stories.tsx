@@ -1,9 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Skeleton } from './Skeleton';
 
 const meta = {
   title: 'Components/Skeleton',
   component: Skeleton,
+  parameters: {
+    usage: {
+      do: [
+        'Match the size and layout of what’s loading.',
+        'Show only the main shapes, such as a photo and two lines of text.',
+      ],
+      dont: [
+        'Don’t use it for an action, such as saving. Use a Spinner.',
+        'Don’t leave it up if loading fails. Replace it with an Alert that says what to do.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     shape: 'text',
     width: 240,

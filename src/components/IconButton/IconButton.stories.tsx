@@ -1,10 +1,23 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { CloseIcon, MoreIcon, SearchIcon } from '../../shared/icons';
 import { IconButton } from './IconButton';
 
 const meta = {
   title: 'Components/Icon button',
   component: IconButton,
+  parameters: {
+    usage: {
+      do: [
+        'Write a label that says what the button does, such as “Search”, not what the icon looks like.',
+        'Use the same icon for the same action everywhere.',
+      ],
+      dont: [
+        'Don’t use it for the most important action on a page. Use a Button with words.',
+        'Don’t place small ones close together, because they’re easy to press by mistake.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     label: 'Search',
     icon: <SearchIcon />,

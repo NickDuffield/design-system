@@ -46,6 +46,10 @@ Use the layout components for the space between things, so that components need 
 
 Each one takes a `gap`, which is the number of a spacing token. For example, `<Stack gap={24}>` uses `--space-24`.
 
+## Usage guidance
+
+Each component's Docs page in Storybook has a short list of things to do and to avoid. It comes from `parameters.usage` in the component's stories file, such as `Button.stories.tsx`. Add it when you make a new component, and keep each point to a sentence or two.
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 22 or later.

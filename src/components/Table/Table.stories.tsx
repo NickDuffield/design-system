@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Badge, type BadgeProps } from '../Badge/Badge';
 import { Table } from './Table';
 
@@ -19,7 +20,19 @@ const orders: Order[] = [
 const meta = {
   title: 'Components/Table',
   component: Table<Order>,
-  parameters: { layout: 'padded' },
+  parameters: {
+    layout: 'padded',
+    usage: {
+      do: [
+        'Put what identifies each row in the first column, such as the order number.',
+        'Line numbers up on the right, so that they’re easy to compare.',
+      ],
+      dont: [
+        'Don’t use it to lay out a page. Use a Grid.',
+        'Don’t add columns that people don’t need, because it scrolls sideways on small screens.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     caption: 'Your orders',
     hideCaption: false,

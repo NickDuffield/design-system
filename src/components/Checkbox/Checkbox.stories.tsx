@@ -1,10 +1,24 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Checkbox } from './Checkbox';
 
 const meta = {
   title: 'Components/Checkbox',
   component: Checkbox,
+  parameters: {
+    usage: {
+      do: [
+        'Write the label so that it’s clear what ticking the box means.',
+        'When several boxes answer one question, group them in a fieldset with the question as its legend.',
+      ],
+      dont: [
+        'Don’t use it when only one answer is allowed. Use a Radio group.',
+        'Don’t tick a box for people when it signs them up or costs them money.',
+        'Don’t write labels with “not” in them, because they’re easy to misread.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     label: 'Email me about my order',
     disabled: false,

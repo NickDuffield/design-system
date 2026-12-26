@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { spaces } from '../../shared/layout';
 import { Button } from '../Button/Button';
 import { Card } from '../Card/Card';
@@ -9,6 +10,18 @@ import { Stack } from './Stack';
 const meta = {
   title: 'Components/Stack',
   component: Stack,
+  parameters: {
+    usage: {
+      do: [
+        'Use small gaps inside a group and larger gaps between groups.',
+        'Make it a list when the items are a list, so that screen readers say how many there are.',
+      ],
+      dont: [
+        'Don’t add margins to the things inside. Change the gap instead.',
+        'Don’t use it for things that belong side by side. Use a Row or Grid.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     gap: 16,
     align: 'stretch',

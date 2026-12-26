@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen } from 'storybook/test';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { MoreIcon } from '../../shared/icons';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
@@ -8,6 +9,18 @@ import { Menu } from './Menu';
 const meta = {
   title: 'Components/Menu',
   component: Menu,
+  parameters: {
+    usage: {
+      do: [
+        'Start each item with a verb, such as “Print receipt”.',
+        'Put the most used actions first, and any that remove something last.',
+      ],
+      dont: [
+        'Don’t hide the main action in it. Show that as a Button.',
+        'Don’t use it for one or two actions when there’s room to show them as buttons.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     trigger: <Button variant="secondary">Order actions</Button>,
     align: 'start',

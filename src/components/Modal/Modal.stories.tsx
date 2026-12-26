@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ReactNode } from 'react';
 import { expect, screen } from 'storybook/test';
+import type { UsageGuidance } from '../../../.storybook/Usage';
 import { Button } from '../Button/Button';
 import { TextInput } from '../TextInput/TextInput';
 import { Modal, type ModalProps } from './Modal';
@@ -8,6 +9,19 @@ import { Modal, type ModalProps } from './Modal';
 const meta = {
   title: 'Components/Modal',
   component: Modal,
+  parameters: {
+    usage: {
+      do: [
+        'Ask one clear question or give one short task.',
+        'Name the action on the button, such as “Cancel order”, instead of “Yes” or “OK”.',
+      ],
+      dont: [
+        'Don’t open one that people didn’t ask for.',
+        'Don’t open a modal from another modal.',
+        'Don’t use it for a long form. Give that its own page.',
+      ],
+    } satisfies UsageGuidance,
+  },
   args: {
     open: false,
     onClose: () => {},
