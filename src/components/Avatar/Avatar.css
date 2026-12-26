@@ -12,8 +12,7 @@
 .ds-avatar--small {
   width: var(--size-control-small);
   height: var(--size-control-small);
-  font: var(--text-body-small);
-  font-weight: var(--font-weight-strong);
+  font: var(--text-label-small);
 }
 
 .ds-avatar--medium {

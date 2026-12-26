@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Text } from '../Text/Text';
 import { Link } from './Link';
 
 const meta = {
@@ -14,9 +13,9 @@ const meta = {
     href: { control: 'text' },
   },
   render: (args) => (
-    <Text>
+    <p>
       <Link {...args} />
-    </Text>
+    </p>
   ),
 } satisfies Meta<typeof Link>;
 
@@ -28,9 +27,9 @@ export const Default: Story = {};
 export const InSentence: Story = {
   args: { children: 'change your delivery address' },
   render: (args) => (
-    <Text>
+    <p>
       You can <Link {...args} /> until your order ships.
-    </Text>
+    </p>
   ),
 };
 
@@ -38,8 +37,8 @@ export const InSentence: Story = {
 export const InSmallText: Story = {
   args: { children: 'returns policy' },
   render: (args) => (
-    <Text size="small" tone="muted">
+    <p style={{ color: 'var(--color-text-muted)', font: 'var(--text-body-small)' }}>
       Read our <Link {...args} /> before you send anything back.
-    </Text>
+    </p>
   ),
 };

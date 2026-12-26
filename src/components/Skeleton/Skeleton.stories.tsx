@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Text } from '../Text/Text';
 import { Skeleton } from './Skeleton';
 
 const meta = {
@@ -20,11 +19,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const TextLine: Story = {
-  render: (args) => (
-    <Text as="div">
-      <Skeleton {...args} />
-    </Text>
-  ),
 };
 
 export const Block: Story = {
@@ -41,10 +35,10 @@ export const Together: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--space-12)', width: 280 }}>
       <Skeleton shape="circle" width={44} />
-      <Text as="div" style={{ flex: 1 }}>
+      <div style={{ flex: 1 }}>
         <Skeleton width="60%" />
         <Skeleton />
-      </Text>
+      </div>
     </div>
   ),
 };

@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Text } from '../Text/Text';
 import { Tabs } from './Tabs';
 
 const meta = {
@@ -12,17 +11,17 @@ const meta = {
       {
         id: 'details',
         label: 'Details',
-        content: <Text>A wool blanket, woven in Yorkshire. It measures 130 by 180cm.</Text>,
+        content: <p>A wool blanket, woven in Yorkshire. It measures 130 by 180cm.</p>,
       },
       {
         id: 'delivery',
         label: 'Delivery',
-        content: <Text>Free delivery in 3 to 5 days, or £5 for the next day.</Text>,
+        content: <p>Free delivery in 3 to 5 days, or £5 for the next day.</p>,
       },
       {
         id: 'returns',
         label: 'Returns',
-        content: <Text>Send it back within 30 days for a full refund.</Text>,
+        content: <p>Send it back within 30 days for a full refund.</p>,
       },
     ],
   },

@@ -1,0 +1,15 @@
+/*
+ * The starting styles for every page. Load this once, after tokens.css.
+ * Plain text needs no component: write it in a p or span and it gets the body style.
+ * For another style, use its token, such as font: var(--text-body-small).
+ */
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font: var(--text-body);
+}
+
+/* Layouts set the gaps between things, so paragraphs add none of their own. */
+p {
+  margin: 0;
+}

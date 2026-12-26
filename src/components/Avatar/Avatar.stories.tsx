@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Text } from '../Text/Text';
 import { Avatar } from './Avatar';
 
 /** A drawing that stands in for a photo, so that the example needs no download. */
@@ -49,7 +48,7 @@ export const WithName: Story = {
   render: (args) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-8)' }}>
       <Avatar {...args} />
-      <Text as="span">{args.name}</Text>
+      <span>{args.name}</span>
     </div>
   ),
 };

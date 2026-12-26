@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Heading } from '../components/Heading/Heading';
 import { Link } from '../components/Link/Link';
-import { Text } from '../components/Text/Text';
 import { readTokens } from './readTokens';
 import './Typography.css';
 
@@ -13,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'The text styles, built on a 16px base. Use them through the Heading, Text and Link components.',
+          'The text styles, built on a 16px base. Plain text gets the body style by itself. Use the Heading and Link components for headings and links, and the tokens for anything else.',
       },
     },
   },
@@ -28,10 +27,15 @@ const styleUses: Record<string, string> = {
   '--text-heading-medium': 'Smaller sections. Heading level 3.',
   '--text-heading-small': 'Groups within a section. Heading level 4.',
   '--text-heading-xsmall': 'The smallest headings. Heading levels 5 and 6.',
-  '--text-body-large': 'Introductions. Large Text.',
-  '--text-body': 'Everything people read, unless another style fits better. Medium Text.',
-  '--text-body-small': 'Supporting details, such as hints. Small Text.',
-  '--text-label': 'Buttons and field labels.',
+  '--text-body-large': 'Introductions.',
+  '--text-body': 'Everything people read, unless another style fits better. Plain text gets this by itself.',
+  '--text-body-small': 'Supporting details, such as tooltips and breadcrumbs.',
+  '--text-label': 'Field labels and table captions.',
+  '--text-label-small': 'Badges and column headings.',
+  '--text-button': 'Buttons, tabs and page numbers.',
+  '--text-hint': 'Help under a field label.',
+  '--text-error': 'What went wrong with a field.',
+  '--text-message-title': 'The title of an alert.',
 };
 
 /** Turns `500 2.5rem / 1.25 system-ui` into sizes in pixels, at the browser's usual text size. */
@@ -53,44 +57,44 @@ export const TextStyles: Story = {
           <p className="typography__sample" style={{ font: `var(${name})` }}>
             Your order is on its way
           </p>
-          <Text size="small">
+          <p className="typography__small">
             <code>{name}</code>
-          </Text>
-          <Text size="small" tone="muted">
+          </p>
+          <p className="typography__small typography__muted">
             {describe(value)}. {styleUses[name]}
-          </Text>
+          </p>
         </li>
       ))}
     </ul>
   ),
 };
 
-/** Heading, Text and Link working together on a page. */
+/** Heading, Link and plain text working together on a page. */
 export const Example: Story = {
   render: () => (
     <article className="typography__article">
       <Heading level={1}>Returning an order</Heading>
-      <Text size="large" tone="muted">
+      <p className="typography__large typography__muted">
         You have 30 days to send something back, and returns are free.
-      </Text>
-      <Text>
+      </p>
+      <p>
         Pack the item in its original box if you still have it. Then{' '}
         <Link href="#">print a returns label</Link> and stick it over the old one, so that the
         courier scans the right address.
-      </Text>
+      </p>
       <Heading level={2}>When you’ll get your money</Heading>
-      <Text>
+      <p>
         We’ll refund you within 5 days of your parcel reaching us. The money goes back to the card
         you paid with.
-      </Text>
+      </p>
       <Heading level={3}>If something arrived damaged</Heading>
-      <Text>
+      <p>
         <Link href="#">Send us a photo</Link> before you return it. We may be able to replace it
         straight away.
-      </Text>
-      <Text size="small" tone="muted">
+      </p>
+      <p className="typography__small typography__muted">
         Gift cards and made-to-order items can’t be returned.
-      </Text>
+      </p>
     </article>
   ),
 };

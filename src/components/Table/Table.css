@@ -37,8 +37,7 @@
 .ds-table__header {
   border-bottom-color: var(--color-border);
   color: var(--color-text-muted);
-  font: var(--text-body-small);
-  font-weight: var(--font-weight-strong);
+  font: var(--text-label-small);
   vertical-align: bottom;
   white-space: nowrap;
 }

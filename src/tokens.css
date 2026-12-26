@@ -118,7 +118,14 @@
   --text-body-large: var(--font-weight-regular) var(--font-size-18) / var(--line-height-base) var(--font-family-base);
   --text-body: var(--font-weight-regular) var(--font-size-16) / var(--line-height-base) var(--font-family-base);
   --text-body-small: var(--font-weight-regular) var(--font-size-14) / var(--line-height-base) var(--font-family-base);
+
+  /* Text styles for one job each. Components use these, so changing one updates that job everywhere. */
   --text-label: var(--font-weight-strong) var(--font-size-16) / var(--line-height-tight) var(--font-family-base);
+  --text-label-small: var(--font-weight-strong) var(--font-size-14) / var(--line-height-base) var(--font-family-base);
+  --text-button: var(--font-weight-strong) var(--font-size-16) / var(--line-height-tight) var(--font-family-base);
+  --text-hint: var(--font-weight-regular) var(--font-size-14) / var(--line-height-base) var(--font-family-base);
+  --text-error: var(--font-weight-strong) var(--font-size-14) / var(--line-height-base) var(--font-family-base);
+  --text-message-title: var(--font-weight-strong) var(--font-size-16) / var(--line-height-base) var(--font-family-base);
 
   /* Shape and size */
   --radius-control: 6px;
