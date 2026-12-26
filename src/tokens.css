@@ -134,7 +134,9 @@
   --border-width-control: 2px;
   --size-control: 44px; /* Minimum height, so controls are easy to tap. */
   --size-control-small: 32px; /* For tight spots, such as closing an alert. */
+  --size-icon-small: 16px;
   --size-icon: 20px;
+  --size-icon-large: 24px;
   --size-field: 320px;
 
   /* States */

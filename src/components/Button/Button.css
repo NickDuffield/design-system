@@ -1,4 +1,8 @@
 .ds-button {
+  display: inline-flex;
+  gap: var(--space-8);
+  align-items: center;
+  justify-content: center;
   min-height: var(--size-control);
   padding: 0 var(--space-20);
   border: var(--border-width-control) solid var(--color-action);
